@@ -1,4 +1,4 @@
-namespace core;
+namespace id_isbn_core;
 import std;
 
 fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {

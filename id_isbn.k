@@ -1,6 +1,6 @@
 namespace id_isbn;
 import std;
-import .internal.core;
+import .internal.id_isbn_core;
 
 struct IsbnInfo {
     kind: i64 = 0,
@@ -16,16 +16,16 @@ fn valid_isbn(raw: const u8[:], info: IsbnInfo&) -> i64 {
     info = IsbnInfo { .. };
     var digits: i64[16] = [0; 16];
     var dlen:   i64     = 0;
-    if !core::extract_isbn(raw, digits, dlen) {
+    if !id_isbn_core::extract_isbn(raw, digits, dlen) {
         return 1;
     }
     if dlen == 10 {
-        if !core::check_isbn10(digits) { return 2; }
+        if !id_isbn_core::check_isbn10(digits) { return 2; }
         info = IsbnInfo { kind: 10 };
         return 0;
     }
     if dlen == 13 {
-        if !core::check_isbn13(digits) { return 2; }
+        if !id_isbn_core::check_isbn13(digits) { return 2; }
         info = IsbnInfo { kind: 13 };
         return 0;
     }
