@@ -1,0 +1,40 @@
+namespace core;
+import std;
+
+fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {
+    len_out = 0;
+    for i in raw.len {
+        let b = raw[i];
+        if b == 45 || b == 32 { continue; }
+        if len_out >= 14 { return false; }
+        if b >= 48 && b <= 57 {
+            digits[len_out] = (b - 48) as i64;
+            len_out += 1;
+        } else if (b == 88 || b == 120) && len_out == 9 {
+            digits[len_out] = 10;
+            len_out += 1;
+        } else {
+            return false;
+        }
+    }
+    return true;
+}
+
+fn check_isbn10(d: i64[16]) -> bool {
+    var sum: i64 = 0;
+    for i in 10 {
+        sum += (10 - i) * d[i];
+    }
+    return (sum % 11) == 0;
+}
+
+fn check_isbn13(d: i64[16]) -> bool {
+    if d[0] != 9 || d[1] != 7 || (d[2] != 8 && d[2] != 9) { return false; }
+    var sum: i64 = 0;
+    for i in 13 {
+        if d[i] > 9 { return false; }
+        let w = if (i & 1) == 0 { 1 } else { 3 };
+        sum += w * d[i];
+    }
+    return (sum % 10) == 0;
+}
