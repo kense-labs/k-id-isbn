@@ -8,7 +8,7 @@ fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {
         if b == 45 || b == 32 { continue; }
         if len_out >= 14 { return false; }
         if b >= 48 && b <= 57 {
-            digits[len_out] = (b - 48) as i64;
+            digits[len_out] = (b - 48);
             len_out += 1;
         } else if (b == 88 || b == 120) && len_out == 9 {
             digits[len_out] = 10;

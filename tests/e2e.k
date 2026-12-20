@@ -14,5 +14,9 @@ fn main() {
     // 03: bad length rejected
     let rc_len = id_isbn::valid_isbn("12345", info);
     assert(rc_len == 1 && id_isbn::isbn_diagnostic(rc_len) == "malformed isbn length or character");
+
+    // 04: illegal character rejected by extract_isbn & ok diagnostic
+    assert(id_isbn::valid_isbn("0-8044-2957-Q", info) == 1);
+    assert(id_isbn::isbn_diagnostic(0) == "ok");
     print("E2E OK");
 }
