@@ -1,6 +1,6 @@
 # k-id-isbn
 
-K0193 · 书号校验 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0193 · 书号校验 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ISBN-10 与 ISBN-13 国际标准书号校验器，支持连字符与空格分隔、ISBN-10 末尾 X 校验位及 978/979 前缀规则。
 
@@ -11,7 +11,7 @@ ISBN-10 与 ISBN-13 国际标准书号校验器，支持连字符与空格分隔
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import id_isbn;`：
 
 ```sh
-k add kense-labs/k-id-isbn --version "^0.1.0"
+k add kense-labs/k-id-isbn --version "^0.1.1"
 k lock
 k audit
 ```
