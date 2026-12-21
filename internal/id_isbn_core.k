@@ -1,17 +1,17 @@
 namespace id_isbn_core;
 import std;
 
-fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {
+inline fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {
     len_out = 0;
     for i in raw.len {
         let b = raw[i];
         if b == 45 || b == 32 { continue; }
         if len_out >= 14 { return false; }
         if b >= 48 && b <= 57 {
-            digits[len_out] = (b - 48);
+            digits[(len_out) & 15] = (b - 48);
             len_out += 1;
         } else if (b == 88 || b == 120) && len_out == 9 {
-            digits[len_out] = 10;
+            digits[(len_out) & 15] = 10;
             len_out += 1;
         } else {
             return false;
@@ -20,7 +20,7 @@ fn extract_isbn(raw: const u8[:], digits: i64[16]&, len_out: i64&) -> bool {
     return true;
 }
 
-fn check_isbn10(d: i64[16]) -> bool {
+inline fn check_isbn10(d: const i64[16]&) -> bool {
     var sum: i64 = 0;
     for i in 10 {
         sum += (10 - i) * d[i];
@@ -28,7 +28,7 @@ fn check_isbn10(d: i64[16]) -> bool {
     return (sum % 11) == 0;
 }
 
-fn check_isbn13(d: i64[16]) -> bool {
+inline fn check_isbn13(d: const i64[16]&) -> bool {
     if d[0] != 9 || d[1] != 7 || (d[2] != 8 && d[2] != 9) { return false; }
     var sum: i64 = 0;
     for i in 13 {

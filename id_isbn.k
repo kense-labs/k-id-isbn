@@ -6,13 +6,13 @@ struct IsbnInfo {
     kind: i64 = 0,
 }
 
-fn isbn_diagnostic(rc: i64) -> const u8[:] {
+inline fn isbn_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed isbn length or character"; }
     return "isbn checksum mismatch";
 }
 
-fn valid_isbn(raw: const u8[:], info: IsbnInfo&) -> i64 {
+inline fn valid_isbn(raw: const u8[:], info: IsbnInfo&) -> i64 {
     info = IsbnInfo { .. };
     var digits: i64[16] = [0; 16];
     var dlen:   i64     = 0;
