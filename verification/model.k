@@ -39,4 +39,10 @@ fn main() {
         law(k, want, rc == 0, ok);
         k += 1;
     }
+    var i13: u8[>..] = [];
+    let crc = id_isbn::isbn10_to_isbn13("0-306-40615-2", i13);
+    let post_c = crc == 0 && id_isbn::is_valid_isbn(i13[..])
+        && id_isbn::isbn10_check_digit("0-8044-2957") == 88
+        && id_isbn::isbn13_check_digit("978-0-306-40615") == 55;
+    law(k, true, crc == 0, post_c);
 }

@@ -2,6 +2,11 @@
 
 All notable changes to `k-id-isbn` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_valid_isbn`, `isbn10_check_digit`, `isbn13_check_digit`, `normalize_isbn`, and `isbn10_to_isbn13` to `id_isbn`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

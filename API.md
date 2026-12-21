@@ -3,8 +3,13 @@
 建议导入名为 `id_isbn`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-valid_isbn(input, options) -> Result
-isbn_diagnostic(error) -> Diagnostic
+valid_isbn(raw: const u8[:], info: IsbnInfo&) -> i64
+is_valid_isbn(raw: const u8[:]) -> bool
+isbn10_check_digit(first9: const u8[:]) -> u8
+isbn13_check_digit(first12: const u8[:]) -> u8
+normalize_isbn(raw: const u8[:], out: u8[>..]&) -> i64
+isbn10_to_isbn13(raw: const u8[:], out: u8[>..]&) -> i64
+isbn_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
