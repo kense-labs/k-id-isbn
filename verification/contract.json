@@ -2,7 +2,14 @@
   "scope": "ISBN-10 与 ISBN-13 国际标准书号校验器，支持连字符与空格分隔、ISBN-10 末尾 X 校验位及 978/979 前缀规则。",
   "domain": "覆盖合法与篡改校验位的 ISBN-10（含末尾 X）与 ISBN-13（含 978/979 及非法前缀）样本，核对精确校验结果。",
   "mutant": [
-    "if dlen == 13",
-    "if dlen == 12"
-  ]
+    "    if dlen == 13",
+    "    if dlen == 12"
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "db1d672c500af7ba61e1fd0bd8b9b5ce0bc2d5aa",
+    "preservedRowsSha256": "705814ae73773fc21332590c7faed07a1f2bac4a4be676e2ece55b0069adc9cd"
+  }
 }
